@@ -1,0 +1,21 @@
+public class ScanResultHandler : MonoBehaviour {
+    public MascotMoodManager moodManager;
+    public IngredientInventory inventory;
+    public ComicTracker comicTracker;
+
+    public void HandleScan(bool isWin, string ticketType) {
+        moodManager.UpdateMood(isWin, ticketType == "Ghost", false);
+
+        if (isWin) {
+            inventory.AddIngredient("LuckDust");
+            Debug.Log("Scanned winning ticket! LuckDust added.");
+        } else {
+            inventory.AddIngredient("SaltSpark");
+            Debug.Log("Scanned dud ticket. SaltSpark added.");
+        }
+
+        if (ticketType == "Foil") {
+            comicTracker.UnlockIssue(ComicIssue.JackpotJoe, isFoil: true);
+        }
+    }
+}
